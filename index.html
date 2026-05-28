@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project page for Composite-Attribute Person Re-Identification via Pose-Guided Disentanglement, a CVPR 2026 paper on short-query person re-identification.">
+  <meta name="keywords" content="CA-ReID, person re-identification, composite attributes, pose-guided disentanglement, CVPR 2026">
+
+  <meta property="og:title" content="Composite-Attribute Person Re-Identification via Pose-Guided Disentanglement">
+  <meta property="og:description" content="CA-ReID introduces short and composite attribute queries for person re-identification, with pose-guided part-aware representations and dense disentanglement.">
+  <meta property="og:image" content="images/Fig1a.pdf.png">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Composite-Attribute Person Re-Identification via Pose-Guided Disentanglement">
+  <meta name="twitter:description" content="Project page for the CVPR 2026 CA-ReID paper.">
+  <meta name="twitter:image" content="images/Fig1a.pdf.png">
+
+  <title>CA-ReID | Composite-Attribute Person Re-Identification</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="nav-shell">
+      <a class="nav-brand" href="#top">CA-ReID</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#abstract">Overview</a>
+        <a href="#setting">Setting</a>
+        <a href="#method">Method</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#results">Results</a>
+        <a href="#examples">Examples</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-shell reveal">
+        <p class="hero-badge">CVPR 2026</p>
+        <h1 class="hero-title">Composite-Attribute Person Re-Identification via Pose-Guided Disentanglement</h1>
+        <div class="author-list" aria-label="Authors">
+          <span><a href="https://kartikp7.github.io/">Kartik Patwari</a><sup>1*</sup></span>
+          <span><a href="https://noranart.com/">Noranart Vesdapunt</a><sup>2</sup></span>
+          <span><a href="https://chienyiwang.github.io/">Chien-Yi Wang</a><sup>2</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=IalGc_YAAAAJ&amp;hl=en">Dawei Li</a><sup>2</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=KtQBW7oAAAAJ">Cong Phuoc Huynh</a><sup>2</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=tUd1UL4AAAAJ">Ning Zhou</a><sup>2</sup></span>
+          <span><a href="https://ece.ucdavis.edu/directory/chen-nee-chuah">Chen-Nee Chuah</a><sup>1</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=etGBnEoAAAAJ&amp;hl=en">Kah Kuen Fu</a><sup>2</sup></span>
+        </div>
+
+        <p class="affiliations">
+          <span><sup>1</sup>University of California, Davis</span>
+          <span><sup>2</sup>Amazon</span>
+        </p>
+        <p class="author-note"><sup>*</sup>This work was done at Amazon.</p>
+
+        <div class="action-row">
+          <a class="button button-primary" href="ca-reid-cvpr2026-paper.pdf">Paper</a>
+          <a class="button" href="#bibtex">BibTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="abstract">
+      <div class="section-shell section-shell-narrow">
+        <div class="figure-stack">
+          <figure class="panel figure-panel figure-panel-medium reveal">
+            <img src="images/Fig1a.pdf.png" alt="CA-ReID retrieval comparison">
+            <figcaption>
+              Example retrievals under a short attribute query.
+            </figcaption>
+          </figure>
+
+          <div class="panel overview-note reveal">
+            <p>
+              <strong>Problem.</strong> Existing multimodal Re-ID methods perform well with full descriptions, but
+              their accuracy drops substantially for short attribute queries. CA-ReID studies retrieval conditioned on
+              a reference image and a short or composite attribute query, while requiring both identity consistency and
+              attribute satisfaction.
+            </p>
+          </div>
+
+          <!--
+          <figure class="panel figure-panel figure-panel-medium reveal">
+            <img src="images/Fig1b.pdf.png" alt="CA-ReID short-query accuracy chart">
+            <figcaption>
+              Performance comparison for image-only, full-description, and single-attribute queries.
+            </figcaption>
+          </figure>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="setting">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <p class="section-kicker">A New Setting</p>
+          <h2>Composed Attribute Person ReID (CA-ReID)</h2>
+          <p>
+            The query consists of a reference person image and a short attribute condition.
+          </p>
+        </div>
+
+        <figure class="panel figure-panel figure-panel-medium reveal">
+          <img src="images/ca-reid_settings.pdf.png" alt="CA-ReID query setting and ambiguity levels">
+          <figcaption>
+            CA-ReID organizes query conditions into easy, medium, and hard levels based on how many attributes are specified.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <p class="section-kicker">Method</p>
+          <h2>CA-ReID Method Overview</h2>
+        </div>
+
+        <div class="method-layout">
+          <figure class="panel figure-panel figure-panel-wide reveal">
+            <img src="images/ca-reid_pipeline.pdf.png" alt="CA-ReID framework figure">
+            <figcaption>
+              The pipeline builds part-aware image and text slots, fuses them into a composed representation,
+              and retrieves the ranked gallery from that query.
+            </figcaption>
+          </figure>
+
+          <div class="method-copy">
+            <article class="panel reveal">
+              <h3>Part-Aware Representations (PAR)</h3>
+              <p>
+                Pose groups image patches into body regions, and text is projected into matching slots.
+              </p>
+            </article>
+
+            <article class="panel reveal">
+              <h3>Dense Disentangling Loss (DDL)</h3>
+              <p>
+                DDL separates identity cues from attribute edits and reduces cross-part leakage.
+              </p>
+            </article>
+
+            <article class="panel reveal">
+              <h3>Composed Retrieval</h3>
+              <p>
+                The reference image and attribute query are fused, then matched against the gallery.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benchmark">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <p class="section-kicker">Benchmark</p>
+          <h2>CA-ReID Benchmark</h2>
+        </div>
+
+        <figure class="panel figure-panel figure-panel-portrait reveal">
+          <div class="figure-scroll-shell portrait-scroll-shell">
+            <img src="images/more_examples.pdf.png" alt="CA-ReID dataset attribute examples">
+          </div>
+          <figcaption>
+            Benchmark attributes cover head, top, bottom, feet, belongings, and context cues.
+          </figcaption>
+        </figure>
+
+        <!--
+        <div class="panel query-panel reveal">
+          <h3>Example query fragments</h3>
+          <div class="chip-row query-row">
+            <span class="chip chip-soft">with sunglasses</span>
+            <span class="chip chip-soft">with grey hat</span>
+            <span class="chip chip-soft">wearing black blazer</span>
+            <span class="chip chip-soft">wearing ripped blue jeans</span>
+            <span class="chip chip-soft">wearing black ankle boots</span>
+            <span class="chip chip-soft">with watch</span>
+            <span class="chip chip-soft">carrying coffee cup</span>
+            <span class="chip chip-soft">hands in pockets</span>
+          </div>
+        </div>
+        -->
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <p class="section-kicker">Results</p>
+          <h2>Quantitative Results</h2>
+          <p>
+            CA-ReID improves retrieval accuracy on short-query settings, with the largest gains on the harder splits.
+          </p>
+        </div>
+
+        <div class="table-stack">
+          <article class="panel reveal table-panel table-panel-wide">
+            <div class="table-heading">
+              <h3>CA-ReID benchmark summary</h3>
+              <p>Results on the proposed CA-ReID setting.</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th rowspan="2">Method</th>
+                    <th rowspan="2">Query</th>
+                    <th colspan="3">Celeb-ReID-L</th>
+                    <th colspan="3">COCAS+Real2</th>
+                  </tr>
+                  <tr>
+                    <th>R@1</th>
+                    <th>R@5</th>
+                    <th>mAP</th>
+                    <th>R@1</th>
+                    <th>R@5</th>
+                    <th>mAP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>DIFFER [38]<sup>*</sup></td>
+                    <td>E</td>
+                    <td>23.6</td>
+                    <td>25.2</td>
+                    <td>12.5</td>
+                    <td>31.6</td>
+                    <td>39.2</td>
+                    <td>14.9</td>
+                  </tr>
+                  <tr>
+                    <td rowspan="3">Inst-ReID [21]</td>
+                    <td>E</td>
+                    <td>81.8</td>
+                    <td>95.6</td>
+                    <td>20.8</td>
+                    <td>82.7</td>
+                    <td>93.5</td>
+                    <td>36.4</td>
+                  </tr>
+                  <tr>
+                    <td>M</td>
+                    <td>74.0</td>
+                    <td>81.8</td>
+                    <td>19.0</td>
+                    <td>51.8</td>
+                    <td>78.2</td>
+                    <td>17.9</td>
+                  </tr>
+                  <tr>
+                    <td>H</td>
+                    <td>41.6</td>
+                    <td>71.0</td>
+                    <td>14.7</td>
+                    <td>44.0</td>
+                    <td>67.9</td>
+                    <td>19.9</td>
+                  </tr>
+                  <tr class="ours-row">
+                    <td rowspan="3">CA-ReID (Ours)</td>
+                    <td>E</td>
+                    <td><strong>83.1</strong></td>
+                    <td><strong>97.8</strong></td>
+                    <td><strong>24.5</strong></td>
+                    <td><strong>83.9</strong></td>
+                    <td><strong>94.7</strong></td>
+                    <td><strong>38.3</strong></td>
+                  </tr>
+                  <tr class="ours-row">
+                    <td>M</td>
+                    <td><strong>78.9</strong></td>
+                    <td><strong>86.2</strong></td>
+                    <td><strong>23.3</strong></td>
+                    <td><strong>55.1</strong></td>
+                    <td><strong>82.4</strong></td>
+                    <td><strong>21.2</strong></td>
+                  </tr>
+                  <tr class="ours-row">
+                    <td>H</td>
+                    <td><strong>58.6</strong></td>
+                    <td><strong>79.4</strong></td>
+                    <td><strong>20.4</strong></td>
+                    <td><strong>50.4</strong></td>
+                    <td><strong>74.2</strong></td>
+                    <td><strong>21.3</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-footnote"><sup>*</sup>Image-only ReID.</p>
+          </article>
+
+          <article class="panel reveal table-panel table-panel-medium">
+            <div class="table-heading">
+              <h3>Hard queries by attribute region</h3>
+              <p>Celeb-ReID-L results for CA-ReID (Ours).</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Region</th>
+                    <th>R@1</th>
+                    <th>R@5</th>
+                    <th>mAP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Head</td>
+                    <td>59.4</td>
+                    <td>79.3</td>
+                    <td>18.4</td>
+                  </tr>
+                  <tr>
+                    <td>Top</td>
+                    <td><strong>62.4</strong></td>
+                    <td><strong>85.2</strong></td>
+                    <td><strong>23.5</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Bottom</td>
+                    <td>60.3</td>
+                    <td>83.2</td>
+                    <td>21.9</td>
+                  </tr>
+                  <tr>
+                    <td>Feet</td>
+                    <td>58.3</td>
+                    <td>80.2</td>
+                    <td>21.0</td>
+                  </tr>
+                  <tr>
+                    <td>Accessories</td>
+                    <td>55.4</td>
+                    <td>76.1</td>
+                    <td>19.5</td>
+                  </tr>
+                  <tr>
+                    <td>Belongings</td>
+                    <td>58.2</td>
+                    <td>77.8</td>
+                    <td>19.9</td>
+                  </tr>
+                  <tr>
+                    <td>Context</td>
+                    <td>56.2</td>
+                    <td>74.1</td>
+                    <td>18.4</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel reveal table-panel table-panel-wide">
+            <div class="table-heading">
+              <h3>Standard CC-ReID benchmark comparisons</h3>
+              <p>Comparison on LTCC and PRCC benchmarks.</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th rowspan="2">Method</th>
+                    <th rowspan="2">Venue</th>
+                    <th colspan="2">LTCC</th>
+                    <th colspan="2">PRCC</th>
+                  </tr>
+                  <tr>
+                    <th>Top1</th>
+                    <th>mAP</th>
+                    <th>Top1</th>
+                    <th>mAP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>TransReID</td>
+                    <td>CVPR'21</td>
+                    <td>46.6</td>
+                    <td>44.8</td>
+                    <td>34.4</td>
+                    <td>17.1</td>
+                  </tr>
+                  <tr>
+                    <td>CAL</td>
+                    <td>CVPR'22</td>
+                    <td>55.2</td>
+                    <td>55.8</td>
+                    <td>40.1</td>
+                    <td>18.0</td>
+                  </tr>
+                  <tr>
+                    <td>AIM</td>
+                    <td>CVPR'23</td>
+                    <td>57.9</td>
+                    <td>58.3</td>
+                    <td>40.6</td>
+                    <td>19.1</td>
+                  </tr>
+                  <tr>
+                    <td>LDF</td>
+                    <td>ACM'23</td>
+                    <td>58.4</td>
+                    <td>58.6</td>
+                    <td>32.9</td>
+                    <td>15.4</td>
+                  </tr>
+                  <tr>
+                    <td>3DInv</td>
+                    <td>ICCV'23</td>
+                    <td>40.9</td>
+                    <td>18.9</td>
+                    <td>56.5</td>
+                    <td>57.2</td>
+                  </tr>
+                  <tr>
+                    <td>CCFA</td>
+                    <td>CVPR'23</td>
+                    <td>45.3</td>
+                    <td>22.1</td>
+                    <td>61.2</td>
+                    <td><strong>58.4</strong></td>
+                  </tr>
+                  <tr>
+                    <td>CLIP3D</td>
+                    <td>CVPR'24</td>
+                    <td>42.1</td>
+                    <td>22.9</td>
+                    <td><strong>61.8</strong></td>
+                    <td>58.3</td>
+                  </tr>
+                  <tr>
+                    <td>Inst-ReID</td>
+                    <td>CVPR'24</td>
+                    <td>66.7</td>
+                    <td>46.7</td>
+                    <td>54.2</td>
+                    <td>52.3</td>
+                  </tr>
+                  <tr>
+                    <td>DIFFER</td>
+                    <td>CVPR'25</td>
+                    <td><strong>68.5</strong></td>
+                    <td><strong>64.7</strong></td>
+                    <td>58.2</td>
+                    <td>31.6</td>
+                  </tr>
+                  <tr class="ours-row">
+                    <td>CA-ReID (Ours)</td>
+                    <td>CVPR'26</td>
+                    <td>63.8</td>
+                    <td>53.7</td>
+                    <td>55.2</td>
+                    <td>43.4</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="examples">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <p class="section-kicker">Examples</p>
+          <h2>Qualitative Retrieval Examples</h2>
+          <p>
+            Short-query retrieval examples from the benchmark.
+          </p>
+        </div>
+
+        <figure class="panel figure-panel figure-panel-results reveal">
+          <div class="figure-scroll-shell wide-scroll-shell">
+            <img src="images/example_retrievals.pdf.png" alt="CA-ReID retrieval examples">
+          </div>
+          <figcaption>
+            Retrieval examples showing where the target attribute is satisfied and where identity-only matches fail.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="bibtex">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <p class="section-kicker">BibTeX</p>
+          <h2>Citation</h2>
+        </div>
+
+        <div class="panel code-panel reveal">
+          <pre><code>@InProceedings{patwari2026careid,
+  title     = {Composite-Attribute Person Re-Identification via Pose-Guided Disentanglement},
+  author    = {Patwari, Kartik and Vesdapunt, Noranart and Wang, Chien-Yi and Li, Dawei and
+               Huynh, Cong Phuoc and Zhou, Ning and Chuah, Chen-Nee and Fu, Kah Kuen},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="section-shell">
+        <p>
+          Website template adapted from
+          <a href="https://nerfies.github.io/" target="_blank" rel="noopener noreferrer">Nerfies</a>
+          and
+          <a href="https://edit-by-track.github.io/" target="_blank" rel="noopener noreferrer">Edit-by-Track</a>.
+        </p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
