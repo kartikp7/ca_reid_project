@@ -7,7 +7,7 @@ Static project page for:
 ## Run locally
 
 ```bash
-cd /private/tmp/careid_site
+cd /mnt/weka/home/kartik.patwari/panv2/ca_reid_project
 python3 -m http.server 4173
 ```
 
@@ -21,8 +21,9 @@ http://localhost:4173
 
 - `ca-reid-cvpr2026-paper.pdf`
 - `ca-reid-cvpr2026-supplementary.pdf`
-- Extracted teaser and method figures in `images/`
+- Project images organized by section in `images/`
+- Preserved unused drafts and references in `images/unused/`
 
 ## Later updates
 
-When additional qualitative figures are ready, drop them into `images/` and add them to the `#examples` section in `index.html`.
+When additional qualitative figures are ready, drop them into the matching section folder in `images/` and add them to `index.html`.
