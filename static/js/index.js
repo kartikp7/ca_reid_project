@@ -51,3 +51,51 @@ const sectionObserver = new IntersectionObserver(
 );
 
 sectionMap.forEach((_, section) => sectionObserver.observe(section));
+
+const methodTabs = [...document.querySelectorAll(".method-tab")];
+const methodDetailImage = document.getElementById("method-detail-image");
+const methodDetailDescription = document.getElementById("method-detail-description");
+
+methodTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const imageSrc = tab.dataset.methodImage;
+    if (!imageSrc || !methodDetailImage) {
+      return;
+    }
+
+    methodTabs.forEach((item) => {
+      item.classList.remove("is-selected");
+      item.setAttribute("aria-selected", "false");
+    });
+
+    tab.classList.add("is-selected");
+    tab.setAttribute("aria-selected", "true");
+    methodDetailImage.src = imageSrc;
+    methodDetailImage.alt = tab.dataset.methodAlt || "";
+    if (methodDetailDescription) {
+      methodDetailDescription.textContent = tab.dataset.methodDescription || "";
+    }
+  });
+});
+
+const attributeTabs = [...document.querySelectorAll(".attribute-tab")];
+const attributeExampleImage = document.getElementById("attribute-example-image");
+
+attributeTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const imageSrc = tab.dataset.attributeImage;
+    if (!imageSrc || !attributeExampleImage) {
+      return;
+    }
+
+    attributeTabs.forEach((item) => {
+      item.classList.remove("is-selected");
+      item.setAttribute("aria-selected", "false");
+    });
+
+    tab.classList.add("is-selected");
+    tab.setAttribute("aria-selected", "true");
+    attributeExampleImage.src = imageSrc;
+    attributeExampleImage.alt = tab.dataset.attributeAlt || "";
+  });
+});

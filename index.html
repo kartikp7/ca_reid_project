@@ -8,13 +8,13 @@
 
   <meta property="og:title" content="Composite-Attribute Person Re-Identification via Pose-Guided Disentanglement">
   <meta property="og:description" content="CA-ReID introduces short and composite attribute queries for person re-identification, with pose-guided part-aware representations and dense disentanglement.">
-  <meta property="og:image" content="images/Fig1a.pdf.png">
+  <meta property="og:image" content="images/overview/social_preview.png">
   <meta property="og:type" content="website">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Composite-Attribute Person Re-Identification via Pose-Guided Disentanglement">
   <meta name="twitter:description" content="Project page for the CVPR 2026 CA-ReID paper.">
-  <meta name="twitter:image" content="images/Fig1a.pdf.png">
+  <meta name="twitter:image" content="images/overview/social_preview.png">
 
   <title>CA-ReID | Composite-Attribute Person Re-Identification</title>
 
@@ -30,11 +30,10 @@
       <a class="nav-brand" href="#top">CA-ReID</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#abstract">Overview</a>
-        <a href="#setting">Setting</a>
+        <a href="#setting">Abstract</a>
         <a href="#method">Method</a>
-        <a href="#benchmark">Benchmark</a>
+        <a href="#dataset">Dataset</a>
         <a href="#results">Results</a>
-        <a href="#examples">Examples</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
     </div>
@@ -72,11 +71,67 @@
     <section class="section" id="abstract">
       <div class="section-shell section-shell-narrow">
         <div class="figure-stack">
-          <figure class="panel figure-panel figure-panel-medium reveal">
-            <img src="images/Fig1a.pdf.png" alt="CA-ReID retrieval comparison">
-            <figcaption>
-              Example retrievals under a short attribute query.
-            </figcaption>
+          <figure class="panel task-demo-panel reveal" aria-label="Animated CA-ReID task graphic">
+            <div class="task-demo-stage">
+              <div class="task-node task-query-node">
+                <p class="task-label">Composed query</p>
+                <div class="query-composer">
+                  <div class="query-part query-identity">
+                    <div class="task-person-frame">
+                      <img src="images/overview/query_identity.jpg" alt="Query person image">
+                    </div>
+                    <span class="query-part-label">identity</span>
+                  </div>
+                  <span class="task-plus" aria-hidden="true">+</span>
+                  <div class="query-part query-text-part">
+                    <div class="query-condition" aria-label="Query condition">
+                      <span>wearing red pants</span>
+                    </div>
+                    <span class="query-part-label">condition</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="task-flow" aria-hidden="true">
+                <span class="task-flow-line"></span>
+                <span class="task-flow-dot"></span>
+              </div>
+
+              <div class="task-node task-gallery-node">
+                <p class="task-label">Gallery search</p>
+                <div class="gallery-frame">
+                  <div class="search-gallery-grid" aria-label="Searching gallery candidates">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <span class="gallery-scan"></span>
+                  <span class="gallery-status">searching</span>
+                </div>
+              </div>
+
+              <div class="task-flow task-flow-second" aria-hidden="true">
+                <span class="task-flow-line"></span>
+                <span class="task-flow-dot"></span>
+              </div>
+
+              <div class="task-node task-result-node">
+                <p class="task-label">Retrieved</p>
+                <div class="result-gallery">
+                  <div class="task-person-frame task-result-frame result-highlight">
+                    <img src="images/overview/retrieved_red_pants.jpg" alt="Retrieved person image matching the query condition">
+                  </div>
+                </div>
+                <div class="match-summary" aria-label="Match summary">
+                  <span>ID <strong aria-hidden="true">✓</strong></span>
+                  <span>condition <strong aria-hidden="true">✓</strong></span>
+                </div>
+              </div>
+            </div>
+            <p class="task-tagline">⭐ Multi-modal person retrieval that preserves identity and satisfies the condition ⭐</p>
           </figure>
 
           <div class="panel overview-note reveal">
@@ -90,7 +145,7 @@
 
           <!--
           <figure class="panel figure-panel figure-panel-medium reveal">
-            <img src="images/Fig1b.pdf.png" alt="CA-ReID short-query accuracy chart">
+            <img src="images/unused/legacy_figures/Fig1b.pdf.png" alt="CA-ReID short-query accuracy chart">
             <figcaption>
               Performance comparison for image-only, full-description, and single-attribute queries.
             </figcaption>
@@ -103,95 +158,118 @@
     <section class="section" id="setting">
       <div class="section-shell">
         <div class="section-heading reveal">
-          <p class="section-kicker">A New Setting</p>
-          <h2>Composed Attribute Person ReID (CA-ReID)</h2>
-          <p>
-            The query consists of a reference person image and a short attribute condition.
-          </p>
+          <h2>Abstract</h2>
         </div>
 
-        <figure class="panel figure-panel figure-panel-medium reveal">
-          <img src="images/ca-reid_settings.pdf.png" alt="CA-ReID query setting and ambiguity levels">
-          <figcaption>
-            CA-ReID organizes query conditions into easy, medium, and hard levels based on how many attributes are specified.
-          </figcaption>
-        </figure>
+        <div class="panel text-panel reveal">
+          <p>
+            Recent advancements in vision-language models have enabled multi-modal person re-identification (Re-ID),
+            where the system takes both an image and a text query to identify matching individuals. While previous
+            state-of-the-art methods perform well with detailed, sentence-level descriptions, we found that their
+            Recall@1 drops by half when using short, keyword-based queries due to ambiguity, training biases, and
+            under-represented attributes. Despite this challenge, short queries provide a more natural and efficient
+            user experience, requiring less effort and allowing for iterative refinement. To address this limitation,
+            we introduce a new problem setting, Composite-Attributes Person Re-ID (CA-ReID), along with a fine-grained
+            composite attribute dataset with queries belonging to varying levels of ambiguity. We further propose two
+            methods: Dense Disentangling Loss to promote attribute-specific embeddings, and Part-Aware Representations
+            that use pose estimation to align textual attributes with relevant body regions. Our method sets a new
+            state of the art on the new CA-ReID benchmark (up to +17% Recall@1) and performs on par with prior methods
+            on existing CC-ReID benchmarks.
+          </p>
+        </div>
       </div>
     </section>
 
     <section class="section" id="method">
       <div class="section-shell">
         <div class="section-heading reveal">
-          <p class="section-kicker">Method</p>
-          <h2>CA-ReID Method Overview</h2>
+          <h2>Method Overview</h2>
         </div>
 
         <div class="method-layout">
           <figure class="panel figure-panel figure-panel-wide reveal">
-            <img src="images/ca-reid_pipeline.pdf.png" alt="CA-ReID framework figure">
-            <figcaption>
-              The pipeline builds part-aware image and text slots, fuses them into a composed representation,
-              and retrieves the ranked gallery from that query.
-            </figcaption>
+            <img src="images/method/pipeline.png" alt="CA-ReID framework figure">
           </figure>
 
-          <div class="method-copy">
-            <article class="panel reveal">
-              <h3>Part-Aware Representations (PAR)</h3>
-              <p>
-                Pose groups image patches into body regions, and text is projected into matching slots.
-              </p>
-            </article>
+          <div class="method-tabs reveal" role="tablist" aria-label="Method details">
+            <button class="method-tab is-selected" type="button" role="tab" aria-selected="true" data-method-image="images/method/par.png" data-method-alt="Part-aware representations diagram" data-method-description="Pose groups image patches into body regions, and text is projected into matching slots.">
+              Part-Aware Representations (PAR)
+            </button>
+            <button class="method-tab" type="button" role="tab" aria-selected="false" data-method-image="images/method/dense_disentangling.png" data-method-alt="Dense disentangling loss diagram" data-method-description="DDL separates identity cues from attribute edits and reduces cross-part leakage.">
+              Dense Disentangling Loss (DDL)
+            </button>
+            <button class="method-tab" type="button" role="tab" aria-selected="false" data-method-image="images/method/composed_retrieval.png" data-method-alt="Composed retrieval diagram" data-method-description="The reference image and attribute query are fused, then matched against the gallery.">
+              Composed Retrieval
+            </button>
+          </div>
 
-            <article class="panel reveal">
-              <h3>Dense Disentangling Loss (DDL)</h3>
-              <p>
-                DDL separates identity cues from attribute edits and reduces cross-part leakage.
-              </p>
-            </article>
-
-            <article class="panel reveal">
-              <h3>Composed Retrieval</h3>
-              <p>
-                The reference image and attribute query are fused, then matched against the gallery.
-              </p>
-            </article>
+          <div class="panel method-detail-panel reveal">
+            <p id="method-detail-description">Pose groups image patches into body regions, and text is projected into matching slots.</p>
+            <img id="method-detail-image" src="images/method/par.png" alt="Part-aware representations diagram">
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="benchmark">
+    <section class="section" id="dataset">
       <div class="section-shell">
         <div class="section-heading reveal">
-          <p class="section-kicker">Benchmark</p>
-          <h2>CA-ReID Benchmark</h2>
+          <h2>CA-ReID Dataset</h2>
         </div>
 
-        <figure class="panel figure-panel figure-panel-portrait reveal">
-          <div class="figure-scroll-shell portrait-scroll-shell">
-            <img src="images/more_examples.pdf.png" alt="CA-ReID dataset attribute examples">
+        <div class="dataset-block reveal">
+          <div class="dataset-copy">
+            <h3>Composite Attributes</h3>
+            <p>
+              We separate attributes into five semantic body-part regions: head, top, bottom, feet,
+              and other. The other category consists of belongings, context, and accessories.
+            </p>
           </div>
-          <figcaption>
-            Benchmark attributes cover head, top, bottom, feet, belongings, and context cues.
-          </figcaption>
-        </figure>
 
-        <!--
-        <div class="panel query-panel reveal">
-          <h3>Example query fragments</h3>
-          <div class="chip-row query-row">
-            <span class="chip chip-soft">with sunglasses</span>
-            <span class="chip chip-soft">with grey hat</span>
-            <span class="chip chip-soft">wearing black blazer</span>
-            <span class="chip chip-soft">wearing ripped blue jeans</span>
-            <span class="chip chip-soft">wearing black ankle boots</span>
-            <span class="chip chip-soft">with watch</span>
-            <span class="chip chip-soft">carrying coffee cup</span>
-            <span class="chip chip-soft">hands in pockets</span>
+          <div class="attribute-explorer panel">
+            <div class="attribute-tabs" role="tablist" aria-label="Composite attribute regions">
+              <button class="attribute-tab attribute-head is-selected" type="button" aria-selected="true" data-attribute-image="images/dataset/attribute_examples/head_examples.png" data-attribute-alt="Head attribute examples">
+                <span class="attribute-icon" aria-hidden="true">◉</span>
+                Head
+              </button>
+              <button class="attribute-tab attribute-top" type="button" aria-selected="false" data-attribute-image="images/dataset/attribute_examples/top_examples.png" data-attribute-alt="Top attribute examples">
+                <span class="attribute-icon" aria-hidden="true">▣</span>
+                Top
+              </button>
+              <button class="attribute-tab attribute-bottom" type="button" aria-selected="false" data-attribute-image="images/dataset/attribute_examples/bottom_examples.png" data-attribute-alt="Bottom attribute examples">
+                <span class="attribute-icon" aria-hidden="true">▥</span>
+                Bottom
+              </button>
+              <button class="attribute-tab attribute-feet" type="button" aria-selected="false" data-attribute-image="images/dataset/attribute_examples/feet_examples.png" data-attribute-alt="Feet attribute examples">
+                <span class="attribute-icon" aria-hidden="true">◆</span>
+                Feet
+              </button>
+              <button class="attribute-tab attribute-other" type="button" aria-selected="false" data-attribute-image="images/dataset/attribute_examples/other_examples.png" data-attribute-alt="Other attribute examples">
+                <span class="attribute-icon" aria-hidden="true">✦</span>
+                Other
+              </button>
+            </div>
+
+            <div class="attribute-preview">
+              <img id="attribute-example-image" src="images/dataset/attribute_examples/head_examples.png" alt="Head attribute examples">
+            </div>
           </div>
         </div>
-        -->
+
+        <div class="dataset-block reveal">
+          <div class="dataset-copy">
+            <h3>Query Difficulty</h3>
+            <p>
+              We create condition texts from easy queries with the full target description and all attributes,
+              medium queries with two to three attributes, and hard queries with a single attribute, which are
+              the most ambiguous.
+            </p>
+          </div>
+
+          <figure class="panel figure-panel figure-panel-medium">
+            <img src="images/dataset/query_difficulty.png" alt="CA-ReID query difficulty levels">
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -231,7 +309,7 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td>DIFFER [38]<sup>*</sup></td>
+                    <td>DIFFER<sup>*</sup></td>
                     <td>E</td>
                     <td>23.6</td>
                     <td>25.2</td>
@@ -241,7 +319,7 @@
                     <td>14.9</td>
                   </tr>
                   <tr>
-                    <td rowspan="3">Inst-ReID [21]</td>
+                    <td rowspan="3">InstructReID</td>
                     <td>E</td>
                     <td>81.8</td>
                     <td>95.6</td>
@@ -444,7 +522,7 @@
                     <td>58.3</td>
                   </tr>
                   <tr>
-                    <td>Inst-ReID</td>
+                    <td>InstructReID</td>
                     <td>CVPR'24</td>
                     <td>66.7</td>
                     <td>46.7</td>
@@ -472,26 +550,16 @@
             </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section class="section" id="examples">
-      <div class="section-shell">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Examples</p>
-          <h2>Qualitative Retrieval Examples</h2>
-          <p>
-            Short-query retrieval examples from the benchmark.
-          </p>
+        <div class="section-heading results-subheading reveal">
+          <p class="section-kicker">Results</p>
+          <h2>Qualitative Results</h2>
         </div>
 
         <figure class="panel figure-panel figure-panel-results reveal">
-          <div class="figure-scroll-shell wide-scroll-shell">
-            <img src="images/example_retrievals.pdf.png" alt="CA-ReID retrieval examples">
+          <div class="figure-scroll-shell wide-scroll-shell retrieval-preview-shell">
+            <img src="images/results/example_retrievals.png" alt="CA-ReID retrieval examples">
           </div>
-          <figcaption>
-            Retrieval examples showing where the target attribute is satisfied and where identity-only matches fail.
-          </figcaption>
         </figure>
       </div>
     </section>
@@ -512,6 +580,8 @@
   year={2026}
 }</code></pre>
         </div>
+
+        <p class="contact-line reveal">Contact: <a href="mailto:kpatwari@ucdavis.edu">kpatwari@ucdavis.edu</a></p>
       </div>
     </section>
 
